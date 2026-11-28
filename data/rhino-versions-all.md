@@ -1,3 +1,5 @@
+    - [rhino_9.3.26332.06001.exe](https://files.mcneel.com/dujour/exe/20261128/rhino_9.3.26332.06001.exe)
+    - [rhino_9.3.26331.14001.exe](https://files.mcneel.com/dujour/exe/20261127/rhino_9.3.26331.14001.exe)
     - [rhino_9.3.26331.06001.exe](https://files.mcneel.com/dujour/exe/20261127/rhino_9.3.26331.06001.exe)
     - [rhino_9.3.26330.18001.exe](https://files.mcneel.com/dujour/exe/20261126/rhino_9.3.26330.18001.exe)
     - [rhino_9.3.26330.06001.exe](https://files.mcneel.com/dujour/exe/20261126/rhino_9.3.26330.06001.exe)
@@ -180,6 +182,7 @@
     - [rhino_en-us_9.0.25063.12305.exe](https://files.mcneel.com/dujour/exe/20250304/rhino_en-us_9.0.25063.12305.exe)
     - [rhino_wip_9.0.25051.00306.dmg](https://files.mcneel.com/rhino/9/mac/releases/rhino_wip_9.0.25051.00306.dmg)
     - [rhino_en-us_9.0.25051.00305.exe](https://files.mcneel.com/dujour/exe/20250220/rhino_en-us_9.0.25051.00305.exe)
+    - [rhino_en-us_8.39.26332.06001.exe](https://files.mcneel.com/dujour/exe/20261128/rhino_en-us_8.39.26332.06001.exe)
     - [rhino_en-us_8.39.26331.06001.exe](https://files.mcneel.com/dujour/exe/20261127/rhino_en-us_8.39.26331.06001.exe)
     - [rhino_en-us_8.39.26330.14001.exe](https://files.mcneel.com/dujour/exe/20261126/rhino_en-us_8.39.26330.14001.exe)
     - [rhino_en-us_8.39.26330.06001.exe](https://files.mcneel.com/dujour/exe/20261126/rhino_en-us_8.39.26330.06001.exe)
