@@ -1,5 +1,7 @@
 # Rhino Versions - Latest
 
+    - [rhino_9.2.26342.13002.dmg](https://files.mcneel.com/rhino/9/mac/releases/rhino_9.2.26342.13002.dmg)
+    - [rhino_9.2.26342.13001.exe](https://files.mcneel.com/dujour/exe/20261208/rhino_9.2.26342.13001.exe)
     - [rhino_9.1.26315.13002.dmg](https://files.mcneel.com/rhino/9/mac/releases/rhino_9.1.26315.13002.dmg)
     - [rhino_9.1.26315.13001.exe](https://files.mcneel.com/dujour/exe/20261111/rhino_9.1.26315.13001.exe)
     - [rhino_9.0.26300.09401.exe](https://files.mcneel.com/dujour/exe/20261027/rhino_9.0.26300.09401.exe)
