@@ -2,27 +2,31 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://rhinoversions.github.io/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://rhinoversions.github.io/rhino/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://rhinoversions.github.io/rhino/9/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://rhinoversions.github.io/rhino/8/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://rhinoversions.github.io/rhino/7/</loc>
-    <lastmod>2024-12-03</lastmod>
+    <lastmod>2025-11-10</lastmod>
   </url>
   <url>
     <loc>https://rhinoversions.github.io/rhino/6/</loc>
     <lastmod>2021-08-10</lastmod>
+  </url>
+  <url>
+    <loc>https://rhinoversions.github.io/rhino/9/9.4.26349/</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://rhinoversions.github.io/rhino/9/9.4.26348/</loc>
@@ -47,6 +51,10 @@
   <url>
     <loc>https://rhinoversions.github.io/rhino/9/9.4.26343/</loc>
     <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://rhinoversions.github.io/rhino/9/9.3.26349/</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://rhinoversions.github.io/rhino/9/9.3.26348/</loc>
@@ -513,6 +521,10 @@
     <lastmod>2025-02-20</lastmod>
   </url>
   <url>
+    <loc>https://rhinoversions.github.io/rhino/8/8.40.26349/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
     <loc>https://rhinoversions.github.io/rhino/8/8.40.26348/</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
@@ -827,6 +839,10 @@
   <url>
     <loc>https://rhinoversions.github.io/rhino/8/8.0.23304/</loc>
     <lastmod>2023-10-31</lastmod>
+  </url>
+  <url>
+    <loc>https://rhinoversions.github.io/rhino/7/7.39.25314/</loc>
+    <lastmod>2025-11-10</lastmod>
   </url>
   <url>
     <loc>https://rhinoversions.github.io/rhino/7/7.38.24338/</loc>
