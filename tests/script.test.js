@@ -8,7 +8,8 @@ const {
     getRelativeTime,
     resolveTheme,
     getVersionBuildKey,
-    getBuildPagePath
+    getBuildPagePath,
+    renderLatestCards
 } = require('../assets/js/script.js');
 
 // Mock window for resolveTheme
@@ -163,4 +164,24 @@ test('getBuildPagePath', async (t) => {
             'rhino/8/8.17.25066/'
         );
     });
+});
+
+test('renderLatestCards links the Windows installer in the selected language', () => {
+    const elements = { 'latest-cards': { innerHTML: '' }, 'locale-filter': { value: 'de-de' } };
+    global.document = { getElementById: id => elements[id] };
+    const entry = locale => ({ locale, windowsUrl: `https://example.com/${locale}.exe`, macUrl: null });
+    const groups = [{
+        buildKey: '8.38.26343', fullVersion: '8.38.26343.13001', major: '8',
+        date: new Date(2026, 11, 9), dateString: '2026-12-09',
+        entries: [entry('de-de'), entry('en-us')]
+    }];
+
+    renderLatestCards(groups);
+    assert.match(elements['latest-cards'].innerHTML, /de-de\.exe/);
+    assert.doesNotMatch(elements['latest-cards'].innerHTML, /en-us\.exe/);
+
+    elements['locale-filter'].value = 'all';
+    renderLatestCards(groups);
+    assert.match(elements['latest-cards'].innerHTML, /en-us\.exe/);
+    delete global.document;
 });
