@@ -47,7 +47,7 @@
     <link rel="dns-prefetch" href="https://raw.githubusercontent.com">
 
     <!-- Fonts -->
-    <link rel="stylesheet" href="assets/css/styles.css?v=20261118">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261228">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Google Fonts uses dynamic CSS based on User-Agent, making SRI hashes unstable.
@@ -102,63 +102,6 @@
     </header>
 
     <div class="app-layout container">
-        <aside class="sidebar" aria-label="Filters">
-            <div class="sidebar-section">
-                <h2>Filters</h2>
-                <search class="filters">
-                    <div class="filter-group">
-                        <label for="search-input">Search</label>
-                        <div class="search-input-wrapper">
-                            <input type="search" id="search-input" class="search-input" placeholder="Search versions..." aria-keyshortcuts="/" autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off" enterkeyhint="done" aria-controls="versions-list">
-                            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <circle cx="11" cy="11" r="8"></circle>
-                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                            </svg>
-                            <kbd class="shortcut-hint" aria-hidden="true">/</kbd>
-                            <button type="button" class="clear-search-btn" id="clear-search-btn" aria-label="Clear search" title="Clear search (Esc)">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="filter-group">
-                        <label for="major-filter">Major Version</label>
-                        <select id="major-filter" class="filter-select" aria-controls="versions-list">
-                            <option value="all">All Majors</option>
-                            <option value="9">Rhino 9</option>
-                            <option value="8">Rhino 8</option>
-                            <option value="7">Rhino 7</option>
-                            <option value="6">Rhino 6</option>
-                        </select>
-                    </div>
-                    <div class="filter-group">
-                        <label for="locale-filter">Language</label>
-                        <select id="locale-filter" class="filter-select" aria-controls="versions-list">
-                            <option value="all">All Languages</option>
-                            <option value="en-us" selected>English (US)</option>
-                            <option value="cs-cz">Čeština</option>
-                            <option value="de-de">Deutsch</option>
-                            <option value="es-es">Español</option>
-                            <option value="fr-fr">Français</option>
-                            <option value="it-it">Italiano</option>
-                            <option value="ja-jp">日本語</option>
-                            <option value="ko-kr">한국어</option>
-                            <option value="pl-pl">Polski</option>
-                            <option value="pt-pt">Português</option>
-                            <option value="ru-ru">Русский</option>
-                            <option value="zh-cn">中文 (简体)</option>
-                            <option value="zh-tw">中文 (繁體)</option>
-                        </select>
-                    </div>
-                </search>
-            </div>
-            <div class="sidebar-footer">
-                <p id="version-count" role="status" aria-live="polite" aria-atomic="true">-</p>
-            </div>
-        </aside>
-
         <main id="main-content" class="main-content" tabindex="-1">
             <noscript>
                 <style>
@@ -180,7 +123,8 @@
             </noscript>
 
             <!-- Latest Version Hero Section -->
-            <section id="latest-section" class="latest-section" aria-label="Latest Release">
+            <section id="latest-section" class="latest-section" aria-labelledby="latest-heading">
+                <h2 id="latest-heading">Latest builds</h2>
                 <div class="loading-state" id="loading-latest" role="status" aria-live="polite">
                     <div class="loader"></div>
                     <p>Loading latest version...</p>
@@ -206,13 +150,65 @@
             </section>
 
             <!-- All Versions Section -->
-            <section class="versions-section" aria-label="Version History">
+            <section class="versions-section" aria-labelledby="history-heading">
                 <div class="section-header">
-                    <h2>Version History</h2>
+                    <div>
+                        <h2 id="history-heading">Version history</h2>
+                        <p id="version-count" class="version-count" role="status" aria-live="polite" aria-atomic="true"></p>
+                    </div>
                     <a id="link-status" class="link-status-badge"
                         href="https://github.com/RhinoVersions/rhinoversions.github.io/actions/workflows/link-check.yml"
                         target="_blank" rel="noopener noreferrer" hidden></a>
                 </div>
+
+                <search class="filters">
+                    <div class="filter-group">
+                        <label for="search-input">Build number or date</label>
+                        <div class="search-input-wrapper">
+                            <input type="search" id="search-input" class="search-input" placeholder="8.40 or 2026-12" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" autocapitalize="none" autocorrect="off" enterkeyhint="done" aria-controls="versions-list">
+                            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <kbd class="shortcut-hint" aria-hidden="true">/</kbd>
+                            <button type="button" class="clear-search-btn" id="clear-search-btn" aria-label="Clear search" title="Clear search (Esc)">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label for="major-filter">Major version</label>
+                        <select id="major-filter" class="filter-select" aria-controls="versions-list">
+                            <option value="all">All versions</option>
+                            <option value="9">Rhino 9</option>
+                            <option value="8">Rhino 8</option>
+                            <option value="7">Rhino 7</option>
+                            <option value="6">Rhino 6</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="locale-filter">Language</label>
+                        <select id="locale-filter" class="filter-select" aria-controls="versions-list">
+                            <option value="all">All languages</option>
+                            <option value="en-us" selected>English (US)</option>
+                            <option value="cs-cz">Čeština</option>
+                            <option value="de-de">Deutsch</option>
+                            <option value="es-es">Español</option>
+                            <option value="fr-fr">Français</option>
+                            <option value="it-it">Italiano</option>
+                            <option value="ja-jp">日本語</option>
+                            <option value="ko-kr">한국어</option>
+                            <option value="pl-pl">Polski</option>
+                            <option value="pt-pt">Português</option>
+                            <option value="ru-ru">Русский</option>
+                            <option value="zh-cn">中文 (简体)</option>
+                            <option value="zh-tw">中文 (繁體)</option>
+                        </select>
+                    </div>
+                </search>
 
                 <div class="loading-state" id="loading-all" role="status" aria-live="polite">
                     <div class="loader"></div>
@@ -271,7 +267,7 @@
     </footer>
 
 
-    <script src="assets/js/script.js?v=20261118"></script>
+    <script src="assets/js/script.js?v=20261228"></script>
 </body>
 
 </html>

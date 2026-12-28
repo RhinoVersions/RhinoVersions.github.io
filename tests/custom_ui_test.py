@@ -20,8 +20,7 @@ class TestCustomUI(unittest.TestCase):
 
             page.goto('http://127.0.0.1:8000')
 
-            # Wait for `#latest-version` text to change from '-' indicating load completion
-            page.wait_for_function('document.getElementById("latest-version").textContent !== "-"', timeout=10000)
+            page.wait_for_selector('#latest-cards .latest-card', timeout=10000)
 
             # Wait for the first version card
             first_card = page.locator('.version-card-header').first

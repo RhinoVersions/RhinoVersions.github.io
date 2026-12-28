@@ -307,17 +307,20 @@ async function loadAllVersions() {
 }
 
 /**
- * Four hero cards, each the newest build of its branch: Rhino 7, 8, 9 and the
+ * One row each for the newest build of its branch: Rhino 9, 8, 7 and the
  * newest WIP/beta build of any major. Which builds are WIP comes from NuGet
  * (prereleaseBuilds); if that list is missing, Mac WIP/beta DMGs carry a channel
  * tag in the filename (rhino_wip_*.dmg / rhino_beta_*.dmg) as a fallback.
  */
 const LATEST_CARDS = [
-    { title: 'Rhino 7', channel: 'Stable', pick: g => g.major === '7' && !isWipGroup(g) },
-    { title: 'Rhino 8', channel: 'Stable', pick: g => g.major === '8' && !isWipGroup(g) },
-    { title: 'Rhino 9', channel: 'Stable', pick: g => g.major === '9' && !isWipGroup(g) },
-    { title: 'Rhino WIP', badge: 'WIP Build', pick: isWipGroup, preview: true }
+    { title: 'Rhino 9', pick: g => g.major === '9' && !isWipGroup(g) },
+    { title: 'Rhino 8', pick: g => g.major === '8' && !isWipGroup(g) },
+    { title: 'Rhino 7', pick: g => g.major === '7' && !isWipGroup(g) },
+    { title: 'Rhino WIP', pick: isWipGroup, preview: true }
 ];
+
+// Channels in data/prerelease-builds.json
+const CHANNEL_NAMES = { daily: 'Daily build', wip: 'Work-in-progress build', beta: 'Beta', rc: 'Release candidate' };
 
 function isWipGroup(group) {
     return group.buildKey in prereleaseBuilds
@@ -336,30 +339,21 @@ function renderLatestCards(groups) {
             .filter(def.pick)
             .sort((a, b) => compareFullVersions(b.fullVersion, a.fullVersion))[0];
         if (!group) return '';
-        const wipChannel = prereleaseBuilds[group.buildKey];
-        const channel = def.preview
-            ? (wipChannel ? wipChannel.toUpperCase() : 'Work-in-progress')
-            : def.channel;
+        const channel = CHANNEL_NAMES[prereleaseBuilds[group.buildKey]] || CHANNEL_NAMES.wip;
 
         const win = group.entries.find(e => e.windowsUrl && (e.locale === targetLocale || e.locale === 'multi'));
         const mac = group.entries.find(e => e.macUrl);
         const v = escapeHTML(group.fullVersion);
         const label = escapeHTML(def.title);
         const btn = (url, platform, name) => url
-            ? `<a href="${escapeHTML(url)}" class="download-btn cta-btn" target="_blank" rel="noopener noreferrer" title="Download ${label} ${v} for ${name}">${PLATFORM_ICONS[platform]} ${name}<span class="sr-only"> - Download ${label} ${v} (opens in a new tab)</span></a>`
+            ? `<a href="${escapeHTML(url)}" class="download-btn ${def.preview ? 'outline-btn' : 'cta-btn'}" target="_blank" rel="noopener noreferrer" title="Download ${label} ${v} for ${name}">${PLATFORM_ICONS[platform]} ${name}<span class="sr-only"> - Download ${label} ${v} (opens in a new tab)</span></a>`
             : '';
 
-        return `<div class="latest-card glass-card">
-            <div class="latest-badge${def.preview ? ' preview-badge' : ''}">${def.badge || 'Latest Release'}</div>
-            <h2>${label}</h2>
-            <div class="version-details">
-                <div class="details-group">
-                    <div class="detail-item"><span class="detail-label">Build</span><span class="detail-value">${v}</span></div>
-                    <div class="detail-item"><span class="detail-label">Build date</span><time class="detail-value" datetime="${escapeHTML(group.dateString)}" title="${escapeHTML(getRelativeTime(group.date))}">${escapeHTML(formatDate(group.date))}</time></div>
-                    <div class="detail-item"><span class="detail-label">Channel</span><span class="detail-value">${escapeHTML(channel)}</span></div>
-                </div>
-                <div class="download-buttons">${btn(win && win.windowsUrl, 'windows', 'Windows')}${btn(mac && mac.macUrl, 'mac', 'Mac')}</div>
-            </div>
+        return `<div class="latest-card">
+            <h3>${label}</h3>
+            <div class="latest-build"><span class="detail-value">${v}</span>${def.preview ? `<span class="latest-note">${channel}, not a stable release</span>` : ''}</div>
+            <time datetime="${escapeHTML(group.dateString)}" title="${escapeHTML(getRelativeTime(group.date))}">${escapeHTML(formatDate(group.date))}</time>
+            <div class="download-buttons">${btn(win && win.windowsUrl, 'windows', 'Windows')}${btn(mac && mac.macUrl, 'mac', 'Mac')}</div>
         </div>`;
     }).join('');
 }
@@ -438,7 +432,7 @@ async function loadLastChecked() {
 // ============================================
 
 /**
- * Display versions as expandable cards
+ * Display versions as expandable rows, grouped by build day (`versions` is sorted by date)
  */
 function displayVersions(versions) {
     const listEl = document.getElementById('versions-list');
@@ -490,16 +484,17 @@ function displayVersions(versions) {
             });
         }
 
-        countEl.textContent = 'Showing 0 versions';
+        countEl.textContent = '0 versions';
         return;
     }
 
     // Use DocumentFragment to batch DOM updates and minimize reflows
     const fragment = document.createDocumentFragment();
+    let day = null;
 
     versions.forEach((versionGroup) => {
         const card = document.createElement('article');
-        card.className = 'version-card glass-card';
+        card.className = 'version-card';
         card.dataset.version = versionGroup.fullVersion;
 
         const isDeepLinkedCard = isDeepLinkedVersion(versionGroup);
@@ -524,10 +519,7 @@ function displayVersions(versions) {
                     <a href="${escapeHTML(deepLinkHref)}" class="version-link" title="Copy link to version ${escapeHTML(versionGroup.fullVersion)}"><span class="version-number">${escapeHTML(versionGroup.fullVersion)}</span><span class="sr-only"> - Copy link</span>${LINK_ICON}</a>
                     <span class="major-badge">Rhino ${escapeHTML(versionGroup.major)}</span>
                 </div>
-                <div class="version-card-meta">
-                    <time class="version-date" datetime="${escapeHTML(versionGroup.dateString)}" title="${escapeHTML(getRelativeTime(versionGroup.date))}"><span aria-hidden="true"><span class="date-full">${formatDate(versionGroup.date, 'long')}</span><span class="date-short">${formatDate(versionGroup.date, 'short')}</span></span><span class="sr-only">${formatDate(versionGroup.date, 'long')}</span></time>
-                    <span class="version-accordion-icon"><button type="button" class="version-card-toggle" aria-expanded="${isExpanded}" aria-controls="${panelId}" title="${isExpanded ? 'Collapse' : 'Expand'} details for version ${escapeHTML(versionGroup.fullVersion)}" aria-label="Toggle details for version ${escapeHTML(versionGroup.fullVersion)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button></span>
-                </div>
+                <button type="button" class="version-card-toggle" aria-expanded="${isExpanded}" aria-controls="${panelId}">Downloads<span class="sr-only"> for version ${escapeHTML(versionGroup.fullVersion)}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
             </div>
             <div id="${panelId}" class="version-card-body" style="display: ${isExpanded ? 'block' : 'none'};" role="region" aria-labelledby="${panelId}-heading">
                 ${buildVersionCardRows(versionGroup, localeFilter)}
@@ -538,7 +530,6 @@ function displayVersions(versions) {
         const headerButton = card.querySelector('.version-card-header');
         const toggleButton = card.querySelector('.version-card-toggle');
         const body = card.querySelector('.version-card-body');
-        const icon = card.querySelector('.version-accordion-icon');
         const versionLink = card.querySelector('.version-link');
 
         let copyTimeoutId;
@@ -600,7 +591,6 @@ function displayVersions(versions) {
         const toggleExpanded = () => {
             const expanded = card.classList.toggle('expanded');
             toggleButton.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-            toggleButton.setAttribute('title', expanded ? `Collapse details for version ${versionGroup.fullVersion}` : `Expand details for version ${versionGroup.fullVersion}`);
             body.style.display = expanded ? 'block' : 'none';
 
             if (expanded) {
@@ -625,12 +615,19 @@ function displayVersions(versions) {
             }
         });
 
-        fragment.appendChild(card);
+        if (day?.dataset.date !== versionGroup.dateString) {
+            day = document.createElement('section');
+            day.className = 'version-day';
+            day.dataset.date = versionGroup.dateString;
+            day.innerHTML = `<h3><time datetime="${escapeHTML(versionGroup.dateString)}" title="${escapeHTML(getRelativeTime(versionGroup.date))}">${formatDate(versionGroup.date)}</time></h3><div></div>`;
+            fragment.appendChild(day);
+        }
+        day.lastElementChild.appendChild(card);
     });
 
     listEl.appendChild(fragment);
 
-    countEl.textContent = `Showing ${versions.length} version${versions.length !== 1 ? 's' : ''}`;
+    countEl.textContent = `${versions.length} version${versions.length !== 1 ? 's' : ''}`;
     scrollToDeepLinkedRowIfNeeded();
 }
 
