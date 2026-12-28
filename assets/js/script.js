@@ -346,7 +346,7 @@ function renderLatestCards(groups) {
         const label = escapeHTML(def.title);
         const language = win && win.locale !== 'multi' ? ` (${escapeHTML(LOCALE_NAMES[win.locale] || win.locale)})` : '';
         const btn = (url, platform, name, language = '') => url
-            ? `<a href="${escapeHTML(url)}" class="download-btn ${def.preview ? 'outline-btn' : 'cta-btn'}" target="_blank" rel="noopener noreferrer" title="Download ${label} ${v} for ${name}${language}">${PLATFORM_ICONS[platform]} ${name}<span class="sr-only"> - Download ${label} ${v}${language} (opens in a new tab)</span></a>`
+            ? `<a href="${escapeHTML(url)}" class="download-btn ${def === LATEST_CARDS[0] ? 'cta-btn' : 'outline-btn'}" target="_blank" rel="noopener noreferrer" title="Download ${label} ${v} for ${name}${language}">${PLATFORM_ICONS[platform]} ${name}<span class="sr-only"> - Download ${label} ${v}${language} (opens in a new tab)</span></a>`
             : '';
 
         return `<div class="latest-card">
