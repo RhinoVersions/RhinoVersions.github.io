@@ -287,7 +287,6 @@ async function loadAllVersions() {
         allVersions = Array.from(versionMap.values());
         cachedGroupedVersions = groupVersions(allVersions);
 
-        renderLatestCards(cachedGroupedVersions);
         document.getElementById('loading-latest').style.display = 'none';
 
         // Display
@@ -345,15 +344,16 @@ function renderLatestCards(groups) {
         const mac = group.entries.find(e => e.macUrl);
         const v = escapeHTML(group.fullVersion);
         const label = escapeHTML(def.title);
-        const btn = (url, platform, name) => url
-            ? `<a href="${escapeHTML(url)}" class="download-btn ${def.preview ? 'outline-btn' : 'cta-btn'}" target="_blank" rel="noopener noreferrer" title="Download ${label} ${v} for ${name}">${PLATFORM_ICONS[platform]} ${name}<span class="sr-only"> - Download ${label} ${v} (opens in a new tab)</span></a>`
+        const language = win && win.locale !== 'multi' ? ` (${escapeHTML(LOCALE_NAMES[win.locale] || win.locale)})` : '';
+        const btn = (url, platform, name, language = '') => url
+            ? `<a href="${escapeHTML(url)}" class="download-btn ${def.preview ? 'outline-btn' : 'cta-btn'}" target="_blank" rel="noopener noreferrer" title="Download ${label} ${v} for ${name}${language}">${PLATFORM_ICONS[platform]} ${name}<span class="sr-only"> - Download ${label} ${v}${language} (opens in a new tab)</span></a>`
             : '';
 
         return `<div class="latest-card">
             <h3>${label}</h3>
             <div class="latest-build"><span class="detail-value">${v}</span>${def.preview ? `<span class="latest-note">${channel}, not a stable release</span>` : ''}</div>
             <time datetime="${escapeHTML(group.dateString)}" title="${escapeHTML(getRelativeTime(group.date))}">${escapeHTML(formatDate(group.date))}</time>
-            <div class="download-buttons">${btn(win && win.windowsUrl, 'windows', 'Windows')}${btn(mac && mac.macUrl, 'mac', 'Mac')}</div>
+            <div class="download-buttons">${btn(win && win.windowsUrl, 'windows', 'Windows', language)}${btn(mac && mac.macUrl, 'mac', 'Mac')}</div>
         </div>`;
     }).join('');
 }
@@ -640,6 +640,9 @@ function filterVersions() {
     const localeFilter = cachedLocaleFilter.value;
 
     let filtered = cachedGroupedVersions || groupVersions(allVersions);
+
+    // The download buttons follow the language filter
+    renderLatestCards(filtered);
 
     // Filter by major version
     if (majorFilter !== 'all') {
@@ -1259,10 +1262,7 @@ if (typeof window !== 'undefined') {
         });
 
         document.getElementById('major-filter').addEventListener('change', filterVersions);
-        document.getElementById('locale-filter').addEventListener('change', () => {
-            // Reload latest version when locale changes
-                filterVersions();
-        });
+        document.getElementById('locale-filter').addEventListener('change', filterVersions);
 
         // Arrow key navigation for version list
         document.getElementById('versions-list').addEventListener('keydown', (e) => {
@@ -1360,6 +1360,7 @@ if (typeof module !== 'undefined' && module.exports) {
         getRelativeTime,
         resolveTheme,
         getVersionBuildKey,
-        getBuildPagePath
+        getBuildPagePath,
+        renderLatestCards
     };
 }
